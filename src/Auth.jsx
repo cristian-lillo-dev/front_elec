@@ -5,6 +5,7 @@ import wallImg from './assets/wall_1.jpg';
 import iconoConcentrado from './assets/icono_concentrado.png';
 import iconoInterrogante from './assets/icono_interrogante.png';
 import iconoContento from './assets/icono_contento.png';
+import NavbarHUD from './NavbarHUD';
 
 const API_BASE_URL = 'https://backelec1-production.up.railway.app/api';
 
@@ -88,7 +89,6 @@ export default function Auth({ onLoginExitoso }) {
   const [tipoAuth, setTipoAuth] = useState('login');
   const [pillarActivoId, setPillarActivoId] = useState('calculo-electrico');
   const [itemActivoIdx, setItemActivoIdx] = useState(0);
-  const [menuAbierto, setMenuAbierto] = useState(false);
 
   const [formData, setFormData] = useState({
     username: '',
@@ -103,13 +103,10 @@ export default function Auth({ onLoginExitoso }) {
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    setMenuAbierto(false);
   }, [vista]);
 
   const pillarActual =
     PILLARS_DATA.find((p) => p.id === pillarActivoId) || PILLARS_DATA[0];
-  const itemActual =
-    pillarActual.items[itemActivoIdx] || pillarActual.items[0];
 
   const handleSelectPillar = (id) => {
     setPillarActivoId(id);
@@ -190,96 +187,34 @@ export default function Auth({ onLoginExitoso }) {
   if (vista === 'landing') {
     return (
       <div className="relative w-full min-h-screen bg-[#050914] text-slate-100 font-mono flex flex-col justify-between selection:bg-[#9fef00] selection:text-slate-950 overflow-x-hidden">
-        {/* Grid Técnico Estilo Hack The Box */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#9fef0008_1px,transparent_1px),linear-gradient(to_bottom,#9fef0008_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
 
-        {/* Header HUD con Menú Hamburguesa en Móvil */}
-        <header className="sticky top-0 z-50 bg-[#080d1a]/95 backdrop-blur-xl border-b border-[#9fef00]/30 shadow-[0_0_20px_rgba(159,239,0,0.1)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <div
-              className="flex items-center space-x-3 cursor-pointer group min-w-0"
-              onClick={() => {
-                setVista('landing');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            >
-              <img
-                src={logoImg}
-                alt="AreaElectrica Logo"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-xl border border-[#9fef00]/40 group-hover:scale-105 transition shadow-[0_0_15px_rgba(159,239,0,0.2)] shrink-0"
-              />
-              <div className="flex flex-col min-w-0">
-                <span className="text-base sm:text-lg font-black tracking-wider text-white uppercase truncate">
-                  AREA<span className="text-[#9fef00]">ELECTRICA</span>
-                </span>
-                <span className="text-[9px] text-slate-400 tracking-widest uppercase hidden sm:block">
-                  PLATAFORMA NORMATIVA SEC RIC
-                </span>
-              </div>
-            </div>
-
-            {/* Acciones Escritorio */}
-            <div className="hidden md:flex items-center space-x-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setTipoAuth('login');
-                  setVista('auth');
-                }}
-                className="text-xs font-bold text-[#9fef00] hover:text-slate-950 hover:bg-[#9fef00] px-4 py-2.5 rounded-xl border border-[#9fef00]/40 bg-[#0a1120] transition-all cursor-pointer uppercase tracking-wider shadow-inner"
-              >
-                Iniciar Sesión
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTipoAuth('registro');
-                  setVista('auth');
-                }}
-                className="bg-[#ffb800] hover:bg-[#e0a100] text-slate-950 font-black px-5 py-2.5 rounded-xl shadow-[0_0_20px_rgba(255,184,0,0.3)] hover:scale-105 transition-all text-xs cursor-pointer uppercase tracking-wider"
-              >
-                Registro Gratis ⚡
-              </button>
-            </div>
-
-            {/* Botón Hamburguesa Móvil */}
-            <button
-              type="button"
-              aria-label="Abrir menú"
-              aria-expanded={menuAbierto}
-              onClick={() => setMenuAbierto((prev) => !prev)}
-              className="md:hidden w-10 h-10 rounded-xl bg-[#0a1120] border border-[#9fef00]/40 text-[#9fef00] flex items-center justify-center text-lg font-bold cursor-pointer hover:bg-[#112614] transition shrink-0"
-            >
-              {menuAbierto ? '✕' : '☰'}
-            </button>
-          </div>
-
-          {/* Desplegable Móvil */}
-          {menuAbierto && (
-            <div className="md:hidden bg-[#080d1a] border-t border-[#9fef00]/20 px-4 py-4 flex flex-col gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setTipoAuth('login');
-                  setVista('auth');
-                }}
-                className="w-full text-center text-xs font-bold text-[#9fef00] hover:text-slate-950 hover:bg-[#9fef00] py-3 rounded-xl border border-[#9fef00]/40 bg-[#0a1120] transition-all cursor-pointer uppercase tracking-wider"
-              >
-                Iniciar Sesión
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTipoAuth('registro');
-                  setVista('auth');
-                }}
-                className="w-full bg-[#ffb800] hover:bg-[#e0a100] text-slate-950 font-black py-3 rounded-xl shadow-[0_0_20px_rgba(255,184,0,0.3)] transition-all text-xs cursor-pointer uppercase tracking-wider"
-              >
-                Registro Gratis ⚡
-              </button>
-            </div>
-          )}
-        </header>
+        <NavbarHUD
+          subtitulo="PLATAFORMA NORMATIVA SEC RIC"
+          mostrarSfx={false}
+          onLogoClick={() => {
+            setVista('landing');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          accionesSecundarias={[
+            {
+              label: 'Iniciar Sesión',
+              variant: 'oscuro',
+              onClick: () => {
+                setTipoAuth('login');
+                setVista('auth');
+              }
+            }
+          ]}
+          accionPrincipal={{
+            label: 'Registro Gratis ⚡',
+            variant: 'ambar',
+            onClick: () => {
+              setTipoAuth('registro');
+              setVista('auth');
+            }
+          }}
+        />
 
         {/* Hero Section */}
         <section className="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-36 border-b border-[#9fef00]/20">
@@ -295,10 +230,7 @@ export default function Auth({ onLoginExitoso }) {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="max-w-3xl space-y-5 sm:space-y-6">
-              <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-[#112614] border border-[#9fef00]/50 text-[#9fef00] text-[10px] sm:text-xs font-bold uppercase tracking-widest shadow-[0_0_15px_rgba(159,239,0,0.15)]">
-                <span className="w-2 h-2 rounded-full bg-[#9fef00] animate-ping shrink-0" />
-                <span>ENTRENAMIENTO TÁCTICO • NORMATIVA ELÉCTRICA SEC</span>
-              </div>
+          
 
               <h1 className="text-3xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1] text-white drop-shadow-md font-sans">
                 Domina la electricidad y la normativa{' '}
@@ -348,7 +280,6 @@ export default function Auth({ onLoginExitoso }) {
           className="py-12 sm:py-20 bg-[#040812] relative z-10"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* 3 Pestañas Superiores */}
             <div
               role="tablist"
               aria-label="Pilares de entrenamiento eléctrico"
@@ -375,9 +306,7 @@ export default function Auth({ onLoginExitoso }) {
               })}
             </div>
 
-            {/* Contenedor Principal Dividido */}
             <div className="bg-[#070d1a]/95 border border-slate-800/90 rounded-2xl p-5 sm:p-10 lg:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.55)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Columna Izquierda: Copy, Sub-módulos Interactivos y CTA */}
               <div className="lg:col-span-6 space-y-4 sm:space-y-5">
                 <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-[#9fef00]/10 border border-[#9fef00]/30 text-[#9fef00] text-[10px] font-bold uppercase tracking-widest">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#9fef00]" />
@@ -392,7 +321,6 @@ export default function Auth({ onLoginExitoso }) {
                   {pillarActual.description}
                 </p>
 
-                {/* Tarjetas de Sub-módulos */}
                 <div className="space-y-3 pt-1">
                   {pillarActual.items.map((subItem, idx) => {
                     const selected = idx === itemActivoIdx;
@@ -439,7 +367,6 @@ export default function Auth({ onLoginExitoso }) {
                 </div>
               </div>
 
-              {/* Columna Derecha: Solo el Tiuque */}
               <div className="lg:col-span-6 flex items-center justify-center pt-2 lg:pt-0">
                 <img
                   src={tiuqueHeroImg}
@@ -471,47 +398,23 @@ export default function Auth({ onLoginExitoso }) {
     );
   }
 
-  // Vista Card de Login / Registro Estilo HTB con Branding Oficial AreaElectrica
   return (
     <div className="relative w-full min-h-screen bg-[#050914] text-slate-100 font-mono flex flex-col justify-between selection:bg-[#9fef00] selection:text-slate-950">
-      {/* Grid Técnico de Fondo */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#9fef0008_1px,transparent_1px),linear-gradient(to_bottom,#9fef0008_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
 
-      {/* Header Superior en Auth */}
-      <header className="sticky top-0 z-50 bg-[#080d1a]/95 backdrop-blur-xl border-b border-[#9fef00]/30 px-4 sm:px-6 py-3.5 shadow-[0_0_20px_rgba(159,239,0,0.1)]">
-        <div className="max-w-7xl mx-auto flex justify-between items-center gap-2">
-          <div
-            onClick={() => setVista('landing')}
-            className="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer group min-w-0"
-          >
-            <img
-              src={logoImg}
-              alt="AreaElectrica Logo"
-              className="w-8 h-8 sm:w-9 sm:h-9 object-contain rounded-xl border border-[#9fef00]/40 group-hover:scale-105 transition shrink-0"
-            />
-            <div className="flex flex-col min-w-0">
-              <span className="text-sm font-black tracking-wider text-white uppercase truncate">
-                AREA<span className="text-[#9fef00]">ELECTRICA</span>
-              </span>
-              <span className="text-[9px] text-slate-400 tracking-widest uppercase hidden sm:block">
-                PORTAL DE ACCESO TÉCNICO
-              </span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setVista('landing')}
-            className="bg-[#0d1527] hover:bg-[#9fef00] text-[#9fef00] hover:text-slate-950 border border-[#9fef00]/40 px-3 sm:px-4 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition cursor-pointer shrink-0"
-          >
-            ◀ INICIO
-          </button>
-        </div>
-      </header>
+      <NavbarHUD
+        subtitulo="PORTAL DE ACCESO TÉCNICO"
+        mostrarSfx={false}
+        onLogoClick={() => setVista('landing')}
+        accionPrincipal={{
+          label: '◀ INICIO',
+          variant: 'oscuro',
+          onClick: () => setVista('landing')
+        }}
+      />
 
       <main className="flex-1 flex items-center justify-center p-4 relative z-10">
         <div className="w-full max-w-md bg-[#0a1120] border-2 border-[#9fef00]/40 rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(159,239,0,0.12)] backdrop-blur-xl">
-          {/* Logo y Marca AREAELECTRICA dentro de la Card */}
           <div className="flex items-center justify-between pb-5 mb-6 border-b border-slate-800">
             <div className="flex items-center space-x-3">
               <img
@@ -530,7 +433,6 @@ export default function Auth({ onLoginExitoso }) {
             </div>
           </div>
 
-          {/* Selector de Modo */}
           <div className="flex bg-[#050914] p-1 rounded-xl mb-6 border border-slate-800 text-xs">
             <button
               type="button"

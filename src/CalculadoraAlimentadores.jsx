@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import logoImg from './assets/logo_s.png';
+import NavbarHUD from './NavbarHUD';
 
 const SECCIONES_COMERCIALES = [
   { seccion: 1.5, ampCobre: 15, ampAlu: 0 },
@@ -25,7 +25,6 @@ export default function CalculadoraAlimentadores({ user, nombreUsuario, onVolver
   const [cosPhi, setCosPhi] = useState(0.93);
   const [current, setCurrent] = useState(26.88);
   const [maxVdrop, setMaxVdrop] = useState(3.0);
-  const [menuAbierto, setMenuAbierto] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -108,94 +107,25 @@ export default function CalculadoraAlimentadores({ user, nombreUsuario, onVolver
   const deltaV_real = (k * l * iVal * rho) / seccionFinal.seccion;
   const pctDrop_real = (deltaV_real / vVal) * 100;
   const capFinal = isCobre ? seccionPorCorriente.ampCobre : seccionPorCorriente.ampAlu;
-  const displayUser = nombreUsuario || user?.username || 'Operador SEC';
 
   return (
     <div className="min-h-screen bg-[#050914] text-slate-100 font-mono flex flex-col justify-between selection:bg-[#9fef00] selection:text-slate-950 relative overflow-x-hidden">
-      
-      {/* Grid Técnico de Fondo */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#9fef0008_1px,transparent_1px),linear-gradient(to_bottom,#9fef0008_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
 
-      {/* Menú Global Unificado con Hamburguesa en Móvil */}
-      <header className="sticky top-0 z-50 bg-[#080d1a]/95 backdrop-blur-xl border-b border-[#9fef00]/30 shadow-[0_0_20px_rgba(159,239,0,0.1)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center gap-3">
-          <div onClick={onVolver} className="flex items-center space-x-3 cursor-pointer group min-w-0">
-            <img src={logoImg} alt="AreaElectrica Logo" className="w-9 h-9 object-contain rounded-xl group-hover:scale-105 transition border border-[#9fef00]/40 shrink-0" />
-            <div className="flex flex-col min-w-0">
-              <span className="text-sm font-black tracking-wider text-white uppercase truncate">
-                AREA<span className="text-[#9fef00]">ELECTRICA</span> <span className="text-[#ffb800] text-[10px]">TALLER</span>
-              </span>
-              <span className="text-[9px] text-slate-400 tracking-widest hidden sm:block">CALCULADORA NORMATIVA RIC N°03 / N°04</span>
-            </div>
-          </div>
-
-          {/* Acciones Escritorio */}
-          <div className="hidden md:flex items-center space-x-2.5">
-            <div className="flex items-center space-x-2 bg-[#0d1527] border border-[#ffb800]/40 px-3 py-1.5 rounded-xl text-xs">
-              <span className="w-2 h-2 rounded-full bg-[#9fef00]" />
-              <span className="font-bold text-[#ffb800]">{displayUser}</span>
-            </div>
-            <button 
-              type="button"
-              onClick={onVolver} 
-              className="bg-[#112614] hover:bg-[#9fef00] text-[#9fef00] hover:text-slate-950 border border-[#9fef00]/40 px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-md"
-            >
-              <span>◀</span> VOLVER AL PANEL
-            </button>
-            {onLogout && (
-              <button
-                type="button"
-                onClick={onLogout}
-                className="px-3 py-1.5 rounded-xl bg-[#0d1527] hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/60 text-slate-300 hover:text-rose-400 text-xs font-bold transition cursor-pointer"
-              >
-                SALIR ⌁
-              </button>
-            )}
-          </div>
-
-          {/* Botón Hamburguesa Móvil */}
-          <button
-            type="button"
-            aria-label="Abrir menú"
-            aria-expanded={menuAbierto}
-            onClick={() => setMenuAbierto(prev => !prev)}
-            className="md:hidden w-10 h-10 rounded-xl bg-[#0d1527] border border-[#9fef00]/40 text-[#9fef00] flex items-center justify-center text-lg font-bold cursor-pointer hover:bg-[#112614] transition shrink-0"
-          >
-            {menuAbierto ? '✕' : '☰'}
-          </button>
-        </div>
-
-        {/* Desplegable Móvil */}
-        {menuAbierto && (
-          <div className="md:hidden bg-[#080d1a] border-t border-[#9fef00]/20 px-4 py-4 flex flex-col gap-3">
-            <div className="flex items-center justify-center space-x-2 bg-[#0d1527] border border-[#ffb800]/40 py-2.5 rounded-xl text-xs">
-              <span className="w-2 h-2 rounded-full bg-[#9fef00]" />
-              <span className="font-bold text-[#ffb800]">{displayUser}</span>
-            </div>
-            <button 
-              type="button"
-              onClick={onVolver} 
-              className="w-full py-3 rounded-xl bg-[#112614] border border-[#9fef00]/40 text-[#9fef00] text-xs font-bold uppercase tracking-wider cursor-pointer"
-            >
-              ◀ VOLVER AL PANEL
-            </button>
-            {onLogout && (
-              <button
-                type="button"
-                onClick={onLogout}
-                className="w-full py-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs font-bold uppercase tracking-wider cursor-pointer"
-              >
-                SALIR ⌁
-              </button>
-            )}
-          </div>
-        )}
-      </header>
+      <NavbarHUD
+        subtitulo="CALCULADORA NORMATIVA RIC N°03 / N°04"
+        badgeNorma="RIC N°03 / 04"
+        onLogoClick={onVolver}
+        accionPrincipal={{
+          label: '◀ VOLVER AL PANEL',
+          variant: 'verde',
+          onClick: onVolver
+        }}
+        onLogout={onLogout}
+      />
 
       <main className="max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8 space-y-6 flex-1 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          
-          {/* Entradas */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-[#0a1120] border-2 border-[#9fef00]/40 rounded-2xl p-5 shadow-xl space-y-4">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -267,7 +197,6 @@ export default function CalculadoraAlimentadores({ user, nombreUsuario, onVolver
               </div>
             </div>
 
-            {/* Formulas Reference */}
             <div className="bg-[#0a1120] border border-[#9fef00]/30 rounded-2xl p-5 shadow-xl space-y-3 text-xs">
               <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
                 <span className="text-[#9fef00]">⚡</span>
@@ -282,7 +211,6 @@ export default function CalculadoraAlimentadores({ user, nombreUsuario, onVolver
             </div>
           </div>
 
-          {/* Resultados */}
           <div className="lg:col-span-7 space-y-6">
             <div className="bg-gradient-to-r from-[#0d1f14] via-[#0a1120] to-[#1a1505] border-2 border-[#9fef00] text-white rounded-2xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
@@ -302,7 +230,6 @@ export default function CalculadoraAlimentadores({ user, nombreUsuario, onVolver
               </div>
             </div>
 
-            {/* Desglose Pasos */}
             <div className="bg-[#0a1120] border border-[#9fef00]/30 rounded-2xl p-5 shadow-xl space-y-4">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 className="text-xs font-bold text-[#ffb800] uppercase tracking-wider flex items-center gap-2">
@@ -368,7 +295,6 @@ export default function CalculadoraAlimentadores({ user, nombreUsuario, onVolver
               </div>
             </div>
 
-            {/* Tabla Comparativa */}
             <div className="bg-[#0a1120] border border-[#9fef00]/30 rounded-2xl p-5 shadow-xl space-y-3">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
@@ -440,7 +366,6 @@ export default function CalculadoraAlimentadores({ user, nombreUsuario, onVolver
                 </table>
               </div>
             </div>
-
           </div>
         </div>
       </main>

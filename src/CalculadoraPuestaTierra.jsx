@@ -1,10 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import logoImg from './assets/logo_s.png';
+import NavbarHUD from './NavbarHUD';
 import { sfx } from './soundEffects';
 
-/**
- * Matriz de Casos de Prueba QA según Especificación Técnica RICChile
- */
 const QA_TEST_CASES = [
   {
     id: 'TC-01',
@@ -131,9 +128,6 @@ function validarPuestaATierra(tipoTierra, resistenciaOhms, sensibilidadDiferenci
   };
 }
 
-/**
- * Diagrama Esquemático TDA (TN-C-S) adaptado a paleta HUD AreaElectrica
- */
 const DiagramaUnilinealTDA = ({ tipoTierra, cumple }) => {
   return (
     <div className="bg-[#050914] border border-[#9fef00]/30 rounded-2xl p-4 overflow-hidden">
@@ -164,7 +158,6 @@ const DiagramaUnilinealTDA = ({ tipoTierra, cumple }) => {
           <rect width="720" height="230" rx="8" fill="#050914" />
           <rect width="720" height="230" rx="8" fill="url(#hudGrid)" />
 
-          {/* Zona 1: Empalme / Acometida */}
           <rect
             x="16"
             y="22"
@@ -180,19 +173,16 @@ const DiagramaUnilinealTDA = ({ tipoTierra, cumple }) => {
             1. CAJA EMPALME / ACOMETIDA
           </text>
 
-          {/* Línea Fase L */}
           <line x1="30" y1="70" x2="221" y2="70" stroke="#ef4444" strokeWidth="2.5" />
           <text x="32" y="63" fill="#fca5a5" fontSize="10" fontWeight="bold" fontFamily="monospace">
             Fase (L)
           </text>
 
-          {/* Línea Neutro N en Empalme */}
           <line x1="30" y1="115" x2="221" y2="115" stroke="#38bdf8" strokeWidth="2.5" />
           <text x="32" y="108" fill="#7dd3fc" fontSize="10" fontWeight="bold" fontFamily="monospace">
             Neutro (N)
           </text>
 
-          {/* Bajada a Tierra de Servicio (TS) */}
           <circle cx="120" cy="115" r="4.5" fill="#38bdf8" />
           <line x1="120" y1="115" x2="120" y2="165" stroke="#38bdf8" strokeWidth="2" />
           <line x1="104" y1="165" x2="136" y2="165" stroke="#38bdf8" strokeWidth="2.5" />
@@ -221,7 +211,6 @@ const DiagramaUnilinealTDA = ({ tipoTierra, cumple }) => {
             TS: Tierra Servicio (≤20Ω)
           </text>
 
-          {/* Zona 2: TDA */}
           <rect
             x="255"
             y="16"
@@ -239,7 +228,6 @@ const DiagramaUnilinealTDA = ({ tipoTierra, cumple }) => {
           <line x1="221" y1="70" x2="310" y2="70" stroke="#ef4444" strokeWidth="2.5" />
           <line x1="221" y1="115" x2="310" y2="115" stroke="#38bdf8" strokeWidth="2.5" />
 
-          {/* Bloque Interruptor Diferencial */}
           <rect x="310" y="52" width="108" height="80" rx="6" fill="#0d1527" stroke="#ffb800" strokeWidth="1.8" />
           <text x="364" y="75" textAnchor="middle" fill="#ffb800" fontSize="9.5" fontWeight="bold" fontFamily="monospace">
             INTERRUPTOR
@@ -254,7 +242,6 @@ const DiagramaUnilinealTDA = ({ tipoTierra, cumple }) => {
             Vf ≤ 24,0 V
           </text>
 
-          {/* Salida Diferencial */}
           <line x1="418" y1="70" x2="540" y2="70" stroke="#ef4444" strokeWidth="2.5" />
           <text x="480" y="62" textAnchor="middle" fill="#fca5a5" fontSize="9" fontFamily="monospace">
             A Circuitos / Cargas
@@ -266,7 +253,6 @@ const DiagramaUnilinealTDA = ({ tipoTierra, cumple }) => {
             BARRA NEUTRO (N)
           </text>
 
-          {/* Prohibición Puente N - TP */}
           <line x1="533" y1="127" x2="533" y2="165" stroke="#ef4444" strokeWidth="2" strokeDasharray="3 3" />
           <circle cx="533" cy="146" r="11" fill="#7f1d1d" stroke="#ef4444" strokeWidth="2" />
           <line x1="527" y1="140" x2="539" y2="152" stroke="#ffffff" strokeWidth="2.2" />
@@ -276,7 +262,6 @@ const DiagramaUnilinealTDA = ({ tipoTierra, cumple }) => {
             PROHIBIDO PUENTE N-TP
           </text>
 
-          {/* Barra Tierra de Protección (TP) */}
           <rect x="485" y="165" width="96" height="24" rx="4" fill="#15803d" />
           <text x="533" y="181" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold" fontFamily="monospace">
             BARRA TIERRA (TP)
@@ -327,12 +312,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
   const [instrumentoMedicion, setInstrumentoMedicion] = useState('Telurímetro Calibrado (Válido TE1)');
   const [activeTestId, setActiveTestId] = useState('TC-04');
   const [copiado, setCopiado] = useState(false);
-  const [sonidoMuteado, setSonidoMuteado] = useState(sfx.isMuted());
-
-  const handleToggleMute = () => {
-    const nuevoEstado = sfx.toggleMute();
-    setSonidoMuteado(nuevoEstado);
-  };
 
   const validacionInput = useMemo(() => {
     const normalized = String(resistenciaInput).replace(',', '.').trim();
@@ -475,10 +454,8 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
 
   return (
     <div className="min-h-screen bg-[#050914] text-slate-100 font-mono flex flex-col justify-between selection:bg-[#9fef00] selection:text-slate-950 relative overflow-x-hidden">
-      {/* Grid Técnico de Fondo Verde Hacker / Oscuro */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#9fef0008_1px,transparent_1px),linear-gradient(to_bottom,#9fef0008_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none no-print" />
 
-      {/* Estilos específicos para impresión limpia del Reporte TE1 */}
       <style>{`
         @media print {
           body {
@@ -500,104 +477,26 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
         }
       `}</style>
 
-      {/* Header Estilo HUD coherente con Dashboard.jsx */}
-      <header className="sticky top-0 z-50 bg-[#080d1a]/95 backdrop-blur-xl border-b border-[#9fef00]/30 shadow-[0_0_20px_rgba(159,239,0,0.1)] no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center gap-3">
-          <div className="flex items-center space-x-3 min-w-0">
-            <button
-              type="button"
-              onMouseEnter={() => sfx.playHover()}
-              onClick={() => {
-                sfx.playClick();
-                onVolver();
-              }}
-              className="px-3 py-2 rounded-xl bg-[#0d1527] hover:bg-[#112614] border border-[#9fef00]/40 text-[#9fef00] text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shrink-0"
-            >
-              <span>⬅</span>
-              <span>PANEL HUD</span>
-            </button>
-
-            <div className="hidden sm:flex items-center space-x-3 min-w-0 pl-2 border-l border-slate-800">
-              <img
-                src={logoImg}
-                alt="AreaElectrica Logo"
-                className="w-9 h-9 object-contain rounded-xl border border-[#9fef00]/40 shadow-[0_0_12px_rgba(159,239,0,0.2)] shrink-0"
-              />
-              <div className="flex flex-col min-w-0">
-                <span className="text-sm font-black tracking-wider text-white uppercase truncate">
-                  AREA<span className="text-[#9fef00]">ELECTRICA</span>{' '}
-                  <span className="text-[#ffb800] text-[10px]">RIC N°01 / N°06</span>
-                </span>
-                <span className="text-[9px] text-slate-400 tracking-widest">
-                  VALIDADOR PUESTA A TIERRA (TS / TP)
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-2.5">
-            <button
-              type="button"
-              onClick={handleToggleMute}
-              title={sonidoMuteado ? 'Activar efectos de sonido' : 'Silenciar efectos de sonido'}
-              className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
-                sonidoMuteado
-                  ? 'bg-[#0d1527] border-slate-700 text-slate-400 hover:text-white'
-                  : 'bg-[#112614] border-[#9fef00]/40 text-[#9fef00]'
-              }`}
-            >
-              <span>{sonidoMuteado ? '🔇' : '🔊'}</span>
-              <span className="text-[10px] hidden sm:inline">{sonidoMuteado ? 'MUTE' : 'SFX'}</span>
-            </button>
-
-            {onLogout && (
-              <button
-                type="button"
-                onMouseEnter={() => sfx.playHover()}
-                onClick={() => {
-                  sfx.playClick();
-                  onLogout();
-                }}
-                className="px-3 py-1.5 rounded-xl bg-[#0d1527] hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/60 text-slate-300 hover:text-rose-400 text-xs font-bold transition-all cursor-pointer"
-              >
-                SALIR
-              </button>
-            )}
-          </div>
-        </div>
-      </header>
+      <NavbarHUD
+        subtitulo="VALIDADOR PUESTA A TIERRA (TS / TP)"
+        badgeNorma="RIC N°01 / N°06"
+        onLogoClick={onVolver}
+        accionPrincipal={{
+          label: '◀ VOLVER AL PANEL',
+          variant: 'verde',
+          onClick: onVolver
+        }}
+        onLogout={onLogout}
+        noPrint={true}
+      />
 
       <main className="max-w-7xl mx-auto px-4 py-8 w-full space-y-6 flex-1 relative z-10">
-        {/* Banner Superior Estilo HUD */}
-        <div className="bg-gradient-to-r from-[#0a1424] to-[#050a14] border border-[#9fef00]/40 rounded-2xl p-6 shadow-[0_0_30px_rgba(159,239,0,0.08)] flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative overflow-hidden print-card">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#9fef00]/5 rounded-full blur-3xl pointer-events-none no-print" />
-
-          <div className="space-y-1.5 z-10">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-[#112614] text-[#9fef00] border border-[#9fef00]/50 uppercase tracking-widest">
-                MÓDULO TDA • PLIEGOS SEC RIC N°01 & N°06
-              </span>
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-[#261f0c] text-[#ffb800] border border-[#ffb800]/40 uppercase tracking-widest">
-                REPORTE TE1
-              </span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight print-text-dark">
-              VALIDADOR DE <span className="text-[#9fef00]">PUESTA A TIERRA</span> (TS / TP)
-            </h1>
-            <p className="text-slate-300 text-xs font-sans max-w-2xl print-text-dark">
-              Evaluación normativa de resistencia óhmica para Tierra de Servicio (≤ 20 Ω) y cálculo de Tensión de Contacto Vf para Tierra de Protección (≤ 24 V) en tableros TDA.
-            </p>
-          </div>
-
-          <div className="bg-[#050914] border border-[#ffb800]/40 px-4 py-3 rounded-xl text-left md:text-right z-10 shrink-0 w-full md:w-auto no-print">
-            <p className="text-[9px] text-slate-400 uppercase tracking-widest">OPERADOR ACTIVO</p>
-            <p className="text-xs font-black text-[#ffb800] uppercase">
-              {nombreUsuario || user?.username || 'OPERADOR SEC'}
-            </p>
-          </div>
+        <div className="bg-gradient-to-r from-[#0a1424] to-[#050a14] border border-[#9fef00]/40 rounded-2xl px-6 py-4 shadow-[0_0_30px_rgba(159,239,0,0.08)] flex items-center print-card">
+          <h1 className="text-lg sm:text-xl font-black text-white uppercase tracking-tight print-text-dark">
+            VALIDADOR DE <span className="text-[#9fef00]">PUESTA A TIERRA</span>
+          </h1>
         </div>
 
-        {/* Barra Rápida de Casos de Prueba QA (TC-01 a TC-06) */}
         <section className="bg-[#0a1120] border border-[#9fef00]/30 rounded-2xl p-4 shadow-xl no-print">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 border-b border-slate-800 pb-2">
             <div className="flex items-center gap-2">
@@ -647,9 +546,7 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
           </div>
         </section>
 
-        {/* Contenedor Principal: Parámetros (Izquierda) + Resultados (Derecha) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* COLUMNA IZQUIERDA: Parámetros de Entrada en Terreno */}
           <section className="lg:col-span-5 bg-[#0a1120] border border-[#9fef00]/30 rounded-2xl p-5 sm:p-6 shadow-xl space-y-6 no-print">
             <div className="flex items-center gap-2.5 border-b border-slate-800 pb-4">
               <span className="text-[#9fef00] text-lg">⚙</span>
@@ -663,14 +560,12 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
               </div>
             </div>
 
-            {/* 1. Selector Tipo de Tierra (TS vs TP) */}
             <div className="space-y-2.5">
               <label className="block text-xs font-bold text-slate-200 uppercase tracking-wider">
                 1. Sistema de Puesta a Tierra <span className="text-[#ffb800]">*</span>
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {/* TS */}
                 <button
                   type="button"
                   onMouseEnter={() => sfx.playHover()}
@@ -699,7 +594,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
                   </p>
                 </button>
 
-                {/* TP */}
                 <button
                   type="button"
                   onMouseEnter={() => sfx.playHover()}
@@ -732,7 +626,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
               </div>
             </div>
 
-            {/* 2. Input Resistencia Medida */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label
@@ -785,7 +678,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
               )}
             </div>
 
-            {/* 3. Sensibilidad Diferencial (Solo TP) */}
             {tipoTierra === 'TP' && (
               <div className="space-y-2 p-4 rounded-xl bg-[#050914] border border-[#9fef00]/30">
                 <div className="flex items-center justify-between">
@@ -820,7 +712,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
               </div>
             )}
 
-            {/* 4. Instrumento de Medición */}
             <div className="space-y-2">
               <label
                 htmlFor="instrumento_medicion"
@@ -863,7 +754,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
             </div>
           </section>
 
-          {/* COLUMNA DERECHA: Tarjeta de Resultados Normativos + Diagrama */}
           <section className="lg:col-span-7 space-y-6">
             {!validacionInput.valido || !resultado ? (
               <div className="bg-[#0a1120] border border-[#ffb800]/40 rounded-2xl p-8 text-center space-y-3 shadow-xl">
@@ -879,7 +769,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
               </div>
             ) : (
               <div className="bg-[#0a1120] border border-[#9fef00]/30 rounded-2xl p-5 sm:p-6 shadow-xl space-y-6 print-card">
-                {/* Cabecera de Resultados + Acciones TE1 */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
                   <div className="flex items-center gap-2.5">
                     <span className="text-[#ffb800] text-lg">📋</span>
@@ -893,7 +782,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
                     </div>
                   </div>
 
-                  {/* Botones de Exportación / Impresión TE1 */}
                   <div className="flex items-center gap-2 no-print">
                     <button
                       type="button"
@@ -917,7 +805,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
                   </div>
                 </div>
 
-                {/* 1. SELLO DE VEREDICTO DINÁMICO DE ALTO CONTRASTE */}
                 <div
                   className={`rounded-2xl p-5 border-2 transition-all ${
                     resultado.cumple
@@ -960,7 +847,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
                     </div>
                   </div>
 
-                  {/* Recomendación Accionable */}
                   <div
                     className={`mt-4 pt-3.5 border-t flex items-start gap-2.5 text-xs font-sans ${
                       resultado.cumple
@@ -978,7 +864,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
                   </div>
                 </div>
 
-                {/* 2. INDICADOR VISUAL DE TENSIÓN DE CONTACTO (TP) O RESISTENCIA LÍMITE (TS) */}
                 {tipoTierra === 'TP' ? (
                   <div className="bg-[#050914] border border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1078,7 +963,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
                   </div>
                 )}
 
-                {/* 3. RESUMEN DE PARÁMETROS EVALUADOS */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="bg-[#050914] border border-slate-800 rounded-xl p-3.5">
                     <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold block">
@@ -1119,7 +1003,6 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
                   </div>
                 </div>
 
-                {/* Nota al pie de Instrumento */}
                 <div className="bg-[#050914] border border-slate-800 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2 text-slate-300 font-sans">
                     <span className={esInstrumentoOficial ? 'text-[#9fef00]' : 'text-[#ffb800]'}>
@@ -1140,14 +1023,12 @@ export default function CalculadoraPuestaTierra({ user, nombreUsuario, onVolver,
                   </span>
                 </div>
 
-                {/* 4. DIAGRAMA UNILINEAL ESQUEMÁTICO TDA */}
                 <DiagramaUnilinealTDA tipoTierra={tipoTierra} cumple={resultado.cumple} />
               </div>
             )}
           </section>
         </div>
 
-        {/* 5. ALERTA TÉCNICA DE ARQUITECTURA DEL TABLERO (TEXTO FIJO OBLIGATORIO PERMANENTE) */}
         <section
           aria-label="Advertencia de Seguridad Normativa SEC RIC N°01 y N°06"
           className="bg-[#261f0c]/70 border-2 border-[#ffb800] rounded-2xl p-5 shadow-[0_0_20px_rgba(255,184,0,0.12)] print-card"
