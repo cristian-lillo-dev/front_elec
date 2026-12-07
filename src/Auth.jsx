@@ -506,7 +506,7 @@ export default function Auth({ onLoginExitoso }) {
                       required
                       value={formData.first_name}
                       onChange={handleChange}
-                      placeholder="Cristián"
+                      placeholder="Juan"
                       className="bg-[#050914] border border-slate-700 focus:border-[#9fef00] rounded-xl px-3.5 py-2.5 text-xs text-white outline-none transition"
                     />
                   </div>
@@ -520,7 +520,7 @@ export default function Auth({ onLoginExitoso }) {
                       required
                       value={formData.last_name}
                       onChange={handleChange}
-                      placeholder="Lillo"
+                      placeholder="Pérez"
                       className="bg-[#050914] border border-slate-700 focus:border-[#9fef00] rounded-xl px-3.5 py-2.5 text-xs text-white outline-none transition"
                     />
                   </div>
