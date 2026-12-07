@@ -94,19 +94,17 @@ export default function CalculadoraFactorPotencia({ user, nombreUsuario, onVolve
 
     const QcVar = Qc * 1000;
     const omega = 2 * Math.PI * f;
-    let cTotalUf = 0;
     let cPorFaseUf = 0;
 
     if (QcVar > 0) {
       if (sistema === 'monofasico') {
-        cTotalUf = (QcVar / (omega * V * V)) * 1e6;
-        cPorFaseUf = cTotalUf;
-      } else if (conexionBanco === 'triangulo') {
-        cPorFaseUf = (QcVar / (3 * omega * V * V)) * 1e6;
-        cTotalUf = cPorFaseUf * 3;
-      } else {
         cPorFaseUf = (QcVar / (omega * V * V)) * 1e6;
-        cTotalUf = cPorFaseUf * 3;
+      } else if (conexionBanco === 'triangulo') {
+        // V_fase = V_linea -> C_delta = Qc / (3 * w * V^2)
+        cPorFaseUf = (QcVar / (3 * omega * V * V)) * 1e6;
+      } else {
+        // V_fase = V_linea / sqrt(3) -> C_estrella = Qc / (w * V^2) = 3 * C_delta
+        cPorFaseUf = (QcVar / (omega * V * V)) * 1e6;
       }
     }
 
@@ -139,7 +137,6 @@ export default function CalculadoraFactorPotencia({ user, nombreUsuario, onVolve
       ahorroCorrientePct,
       kvaLiberados,
       cPorFaseUf,
-      cTotalUf,
       escalones,
       qcBancoComercial,
       necesitaCompensacion,
@@ -201,7 +198,7 @@ export default function CalculadoraFactorPotencia({ user, nombreUsuario, onVolve
             <div className="bg-[#0a1120] border border-[#9fef00]/30 rounded-2xl p-5 shadow-xl space-y-5">
               <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                 <h2 className="text-xs font-bold text-[#9fef00] uppercase tracking-widest">
-                  01. PARÁMETROS DE RED Y CARGA
+                  1. PARÁMETROS DE RED Y CARGA
                 </h2>
                 <span className="text-[10px] text-[#00d4ff] font-bold">{frecuencia} Hz</span>
               </div>
@@ -482,7 +479,7 @@ export default function CalculadoraFactorPotencia({ user, nombreUsuario, onVolve
                 </p>
                 <p className="text-[10px] text-slate-400 mt-1">
                   {sistema === 'trifasico'
-                    ? `Por rama (Total 3 ramas: ${resultados.cTotalUf.toFixed(1)} μF)`
+                    ? `Por rama (3 unidades × ${resultados.cPorFaseUf.toFixed(1)} μF)`
                     : `A ${tension} V / ${frecuencia} Hz`}
                 </p>
               </div>

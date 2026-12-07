@@ -488,7 +488,7 @@ export default function Auth({ onLoginExitoso }) {
                 required
                 value={formData.username}
                 onChange={handleChange}
-                placeholder="cristian_lillo"
+                placeholder="Nombre de usuario"
                 className="bg-[#050914] border border-slate-700 focus:border-[#9fef00] rounded-xl px-3.5 py-2.5 text-xs text-white outline-none transition"
               />
             </div>
